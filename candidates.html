@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidates - MySchool</title>
+    <style>
+        /* ===== CSS Variables ===== */
+:root {
+    --primary-dark: #161C52;
+    --primary-blue: #3A7DFF;
+    --text-gray: #484A61;
+    --white: #ffffff;
+    --light-bg: #f8f9fc;
+    --light-blue-bg: #e8f0fe;
+}
+
+/* ===== Reset & Base Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-gray);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: #2a6ae8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(58, 125, 255, 0.4);
+}
+
+.btn-secondary {
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.btn-secondary:hover {
+    background: #0f1340;
+    transform: translateY(-2px);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ===== Header ===== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--primary-dark);
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--primary-dark);
+    color: var(--white);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links > li {
+    position: relative;
+}
+
+.nav-links a {
+    color: var(--text-gray);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary-blue);
+}
+
+.arrow {
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--white);
+    min-width: 180px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    padding: 10px 0;
+    z-index: 100;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li {
+    padding: 0;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--text-gray);
+    transition: all 0.3s ease;
+}
+
+.dropdown-menu a:hover {
+    background: var(--light-blue-bg);
+    color: var(--primary-blue);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--primary-dark);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* ===== Highlight Text ===== */
+.highlight {
+    color: var(--primary-blue);
+    font-style: italic;
+}
+
+/* ===== Page Hero ===== */
+.page-hero {
+    background: linear-gradient(135deg, #e8f4fc 0%, #f0f7ff 100%);
+    padding: 140px 0 60px;
+    text-align: center;
+}
+
+.page-hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* ===== Section Headers ===== */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+/* ===== Mission Section ===== */
+.mission-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+.mission-content {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.mission-text {
+    flex: 1;
+}
+
+.mission-text h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.mission-text h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}
+
+.mission-text p {
+    font-size: 14px;
+    color: var(--text-gray);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.mission-image {
+    flex: 1;
+}
+
+.mission-image img {
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+/* ===== Partners Section ===== */
+.partners-section {
+    padding: 60px 0;
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.partners-section .section-header h2 {
+    color: var(--white);
+    font-size: 24px;
+    margin-bottom: 40px;
+}
+
+.partners-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+
+.partner-logo {
+    font-size: 18px;
+    font-weight: 600;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.partner-logo:hover {
+    opacity: 1;
+}
+
+/* ===== Services Section ===== */
+.services-section {
+    padding: 80px 0;
+    background: var(--light-bg);
+}
+
+.services-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-blue);
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.service-card:hover h4 {
+    color: var(--white);
+}
+
+.service-card:hover p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.service-card:hover .service-icon img {
+    filter: brightness(0) invert(1);
+}
+
+.service-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-icon img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.service-icon.exclusive {
+    background: linear-gradient(135deg, #ffd700 0%, #ffeb3b 100%);
+    border-radius: 10px;
+    position: relative;
+}
+
+.exclusive-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-align: center;
+    line-height: 1.3;
+}
+
+.service-card h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    font-size: 13px;
+    color: var(--text-gray);
+    line-height: 1.7;
+}
+
+/* ===== Testimonials Section ===== */
+.testimonials-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+.testimonial-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.testimonial-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #e8e8e8;
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    border-color: var(--primary-blue);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.testimonial-card:hover .stars {
+    color: #ffd700;
+}
+
+.testimonial-card:hover h4 {
+    color: var(--white);
+}
+
+.testimonial-card:hover p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.testimonial-card:hover .testimonial-author strong {
+    color: var(--white);
+}
+
+.testimonial-card:hover .testimonial-author span {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.stars {
+    color: #ffd700;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.testimonial-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.testimonial-card p {
+    font-size: 13px;
+    color: var(--text-gray);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.testimonial-author img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.testimonial-author strong {
+    display: block;
+    font-size: 14px;
+    color: var(--primary-dark);
+}
+
+.testimonial-author span {
+    font-size: 12px;
+    color: var(--text-gray);
+}
+
+.testimonials-cta {
+    text-align: center;
+}
+
+/* ===== Contact Section ===== */
+.contact {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #e8f4fc 0%, #dff0ff 100%);
+}
+
+.contact-content {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.contact-info {
+    flex: 0.8;
+}
+
+.contact-info h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+.contact-form {
+    flex: 1.5;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.contact-form .form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    flex: 1;
+    padding: 14px 18px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: var(--text-gray);
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+}
+
+.contact-form textarea {
+    width: 100%;
+    resize: vertical;
+    margin-bottom: 20px;
+}
+
+/* Upload Area */
+.upload-area {
+    margin-bottom: 20px;
+}
+
+.upload-box {
+    border: 2px dashed #d0d0d0;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+    border-color: var(--primary-blue);
+    background: #f8fbff;
+}
+
+.upload-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.upload-box p {
+    margin: 0;
+    color: var(--primary-dark);
+}
+
+.upload-hint {
+    font-size: 12px !important;
+    color: var(--text-gray) !important;
+    margin-top: 5px !important;
+}
+
+/* ===== Footer ===== */
+.footer {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 40px;
+}
+
+.footer-brand p {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.footer-brand .logo {
+    color: var(--white);
+}
+
+.footer-brand .logo-icon {
+    background: var(--primary-blue);
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.footer-links ul li,
+.footer-contact ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    font-size: 14px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+}
+
+.footer-contact ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 992px) {
+    .mission-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .services-cards,
+    .testimonial-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-content {
+        flex-direction: column;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        padding-left: 20px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .header .btn {
+        display: none;
+    }
+
+    .page-hero h1 {
+        font-size: 32px;
+    }
+
+    .services-cards,
+    .testimonial-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form .form-row {
+        flex-direction: column;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .partners-logos {
+        gap: 25px;
+    }
+
+    .partner-logo {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-hero {
+        padding: 120px 0 40px;
+    }
+
+    .page-hero h1 {
+        font-size: 28px;
+    }
+
+    .section-header h2 {
+        font-size: 26px;
+    }
+
+    .btn {
+        padding: 12px 20px;
+    }
+}
+
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">M</div>
+                    <span>MySchool</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="active">Our Services <span class="arrow">▼</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Candidates</a></li>
+                            <li><a href="schools.html">Schools</a></li>
+                            <li><a href="companies.html">Companies</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="btn btn-primary">Start Free Trial</button>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Candidates</h1>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <div class="mission-content">
+                <div class="mission-text">
+                    <h2>Your Work-Study, <span class="highlight">Our Mission</span></h2>
+                    <h3>100% Personalized And Free Support To Land Your Dream Work-Study</h3>
+                    <p>My School is committed to guiding you every step of the way: from preparing your CV to integrating into a company. Take advantage of our network of partner companies and dedicated support to maximize your chances of success.</p>
+                    <button class="btn btn-secondary">Register in less than 5 minutes</button>
+                </div>
+                <div class="mission-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&h=400&fit=crop" alt="Team Working Together">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services for Students -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services For <span class="highlight">Students</span></h2>
+                <p>Optimize Your Search for a Work-Study Program</p>
+            </div>
+            <div class="services-cards">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="Matching Icon">
+                    </div>
+                    <h4>Custom Matching</h4>
+                    <p>We Analyze Your Profile And Aspirations To Offer You Perfect Matches With Companies Looking For Talent Like Yours.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3048/3048398.png" alt="Interview Icon">
+                    </div>
+                    <h4>Interview Preparation</h4>
+                    <p>Benefit From Coaching Sessions To Excel In Your Interviews And Maximize Your Chances Of Success.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon exclusive">
+                        <span class="exclusive-badge">EXCLUSIVE OFFER</span>
+                    </div>
+                    <h4>Access To Exclusive Offers</h4>
+                    <p>We Connect You With Internship And Work-Study Offers Not Published Elsewhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Students <span class="highlight">Speak Out</span></h2>
+                <p>They took the leap: discover their experiences and advice</p>
+            </div>
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <h4>Great Support</h4>
+                    <p>I really like the way the consulting solutions works. The platform was very easy and user-friendly to elevate my career to a new level and get hired now. I did the best choice while I did explore statement and study. But many more benefits are waiting to be found for many young talents.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop" alt="Sarah Chen">
+                        <div>
+                            <strong>Sarah Chen</strong>
+                            <span>Recent Graduate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <h4>Great Support</h4>
+                    <p>I really like the way the consulting solutions works. The platform was very easy and user-friendly to elevate my career to a new level and get hired now. I did the best choice while I did explore statement and study. But many more benefits are waiting to be found for many young talents.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop" alt="David Chen">
+                        <div>
+                            <strong>David Chen</strong>
+                            <span>Start your placement</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <h4>Great Support</h4>
+                    <p>I really like the way the consulting solutions works. The platform was very easy and user-friendly to elevate my career to a new level and get hired now. I did the best choice while I did explore statement and study. But many more benefits are waiting to be found for many young talents.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop" alt="Emily Rose">
+                        <div>
+                            <strong>Emily Rose</strong>
+                            <span>Graduate Student</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonials-cta">
+                <button class="btn btn-secondary">Discover Their Stories</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Contact Us For More <span class="highlight">Information</span></h2>
+                    <p>We're here to answer your questions</p>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <input type="text" placeholder="Enter First Name" required>
+                            <input type="text" placeholder="Last Name" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="email" placeholder="Enter Email" required>
+                            <input type="tel" placeholder="Enter Phone">
+                        </div>
+                        <div class="form-row">
+                            <select>
+                                <option value="">Diploma In Progress</option>
+                                <option value="bachelor">Bachelor's Degree</option>
+                                <option value="master">Master's Degree</option>
+                                <option value="phd">PhD</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <input type="url" placeholder="LinkedIn Url">
+                        </div>
+                        <div class="upload-area">
+                            <div class="upload-box">
+                                <span class="upload-icon">📄</span>
+                                <p><strong>Upload My CV</strong></p>
+                                <p class="upload-hint">Drag Any Drop File Here</p>
+                                <input type="file" id="cvUpload" accept=".pdf,.doc,.docx" hidden>
+                            </div>
+                        </div>
+                        <textarea placeholder="Type Your Message" rows="4"></textarea>
+                        <button type="submit" class="btn btn-primary btn-full">Apply Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">M</div>
+                        <span>MySchool</span>
+                    </div>
+                    <p>Your trusted partner in connecting students with their dream internships and work-study opportunities. We bridge the gap between education and employment.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../screen1/index.html">Home</a></li>
+                        <li><a href="../screen2/about.html">About</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="../screen7/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            +91 00000000
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            dummy@gmail.com
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Office Address
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024. All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== Mobile Navigation Toggle =====
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+});
+
+// Close mobile menu when clicking on a link
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.classList.remove('active');
+    });
+});
+
+// ===== Header Scroll Effect =====
+const header = document.querySelector('.header');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+    } else {
+        header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+    }
+});
+
+// ===== Smooth Scroll for Navigation Links =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// ===== File Upload Functionality =====
+const uploadBox = document.querySelector('.upload-box');
+const cvUpload = document.getElementById('cvUpload');
+
+if (uploadBox && cvUpload) {
+    uploadBox.addEventListener('click', () => {
+        cvUpload.click();
+    });
+
+    cvUpload.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            const fileName = this.files[0].name;
+            uploadBox.querySelector('p strong').textContent = fileName;
+            uploadBox.querySelector('.upload-hint').textContent = 'File selected successfully!';
+            uploadBox.style.borderColor = '#3A7DFF';
+            uploadBox.style.background = '#f0f7ff';
+        }
+    });
+
+    // Drag and Drop
+    uploadBox.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadBox.style.borderColor = '#3A7DFF';
+        uploadBox.style.background = '#f0f7ff';
+    });
+
+    uploadBox.addEventListener('dragleave', () => {
+        uploadBox.style.borderColor = '#d0d0d0';
+        uploadBox.style.background = 'transparent';
+    });
+
+    uploadBox.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            cvUpload.files = files;
+            const fileName = files[0].name;
+            uploadBox.querySelector('p strong').textContent = fileName;
+            uploadBox.querySelector('.upload-hint').textContent = 'File selected successfully!';
+        }
+    });
+}
+
+// ===== Contact Form Submission =====
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Simple validation
+        let isValid = true;
+        const inputs = this.querySelectorAll('input[required]');
+        
+        inputs.forEach(input => {
+            if (!input.value.trim()) {
+                isValid = false;
+                input.style.borderColor = '#ff4444';
+            } else {
+                input.style.borderColor = '#e0e0e0';
+            }
+        });
+
+        if (isValid) {
+            alert('Thank you for your application! We will get back to you soon.');
+            this.reset();
+            // Reset upload area
+            if (uploadBox) {
+                uploadBox.querySelector('p strong').textContent = 'Upload My CV';
+                uploadBox.querySelector('.upload-hint').textContent = 'Drag Any Drop File Here';
+                uploadBox.style.borderColor = '#d0d0d0';
+                uploadBox.style.background = 'transparent';
+            }
+        } else {
+            alert('Please fill in all required fields.');
+        }
+    });
+}
+
+// ===== Animate Elements on Scroll =====
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+// Apply animation to cards
+document.querySelectorAll('.service-card, .testimonial-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(30px)';
+    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(card);
+});
+
+
+    </script>
+</body>
+</html>
+
